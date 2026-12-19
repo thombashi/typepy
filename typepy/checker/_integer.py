@@ -6,7 +6,7 @@ import re
 from decimal import Decimal
 
 from ._checker import CheckerFactory, TypeCheckerBase, TypeCheckerDelegator
-from ._common import isinf, isnan
+from ._common import is_integer, isinf, isnan
 
 
 RE_SCIENTIFIC_NOTATION = re.compile(r"^-?\d+(?:\.\d*)?[eE][+\-]?\d{3,}$")
@@ -32,7 +32,7 @@ class IntegerTypeCheckerStrictLevel1(IntegerTypeCheckerStrictLevel0):
             return False
 
         if isinstance(self._value, (float, Decimal)):
-            if float(self._value).is_integer():
+            if is_integer(self._value):
                 return True
 
         try:

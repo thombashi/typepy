@@ -6,6 +6,13 @@ import decimal
 import math
 
 
+def is_integer(value):
+    if isinstance(value, decimal.Decimal):
+        return value.is_finite() and value == value.to_integral_value()
+
+    return float(value).is_integer()
+
+
 def isstring(value):
     return isinstance(value, (str, bytes))
 

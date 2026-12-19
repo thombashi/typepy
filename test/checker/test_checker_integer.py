@@ -19,6 +19,17 @@ inf = float("inf")
 
 class Test_Integer_is_type:
     @pytest.mark.parametrize(
+        ["value", "expected"],
+        [
+            [Decimal("1.0000000000000000001"), False],
+            [Decimal("9007199254740992.3"), False],
+            [Decimal("1e500"), True],
+        ],
+    )
+    def test_decimal_precision(self, value, expected):
+        assert class_under_test(value, strict_level=1).is_type() is expected
+
+    @pytest.mark.parametrize(
         ["value", "strict_level", "expected"],
         [
             [str(sys.maxsize), StrictLevel.MIN, True],
