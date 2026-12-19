@@ -6,7 +6,7 @@ import re
 from decimal import Decimal
 
 from ._checker import CheckerFactory, TypeCheckerBase, TypeCheckerDelegator
-from ._common import isinf, isnan, isstring
+from ._common import is_integer, isinf, isnan, isstring
 
 
 RE_E = re.compile("[eE]")
@@ -26,7 +26,7 @@ class RealNumberTypeCheckerStrictLevel0(TypeCheckerBase):
 
 class RealNumberTypeCheckerStrictLevel1(RealNumberTypeCheckerStrictLevel0):
     def is_instance(self):
-        return super().is_instance() and not float(self._value).is_integer()
+        return super().is_instance() and not is_integer(self._value)
 
     def is_exclude_instance(self):
         if (
@@ -39,7 +39,7 @@ class RealNumberTypeCheckerStrictLevel1(RealNumberTypeCheckerStrictLevel0):
         return isinstance(self._value, int) or super().is_exclude_instance()
 
     def is_valid_after_convert(self, converted_value):
-        return not float(converted_value).is_integer()
+        return not is_integer(converted_value)
 
 
 class RealNumberTypeCheckerStrictLevel2(RealNumberTypeCheckerStrictLevel1):
